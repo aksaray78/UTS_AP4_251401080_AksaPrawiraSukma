@@ -5,11 +5,15 @@ using namespace std;
 /*Aksa Prawira Sukma 251401080*/
 
 int main(){
+    char ulang;
+
+    do{
     system("cls");
     int n = 43, j = 38, harga_hp, uang_muka, persentase_dp, biaya_admin, tenor;
     int pokok_pinjaman, total_bunga, total_pinjaman, angsuran_bulanan;
     float suku_bunga;
     string label_kategori;
+
     cout << string(n, '=') << endl;
     cout << "    SELAMAT DATANG DI \"BILLI JAYA CELL\"" << endl;
     cout << "            SIMULATOR KREDIT HP" << endl;
@@ -20,12 +24,19 @@ int main(){
         if (harga_hp < 1000000){
             system("cls");
             cout << "ERROR: Harga HP terlalu murah untuk dikredit (minimal Rp 1.000.000)." << endl;
-            cout << "Program dihentikan.";
+            cout << "Program dihentikan." << endl;
             return 0;
         }
     cout << "Masukkan Uang Muka : ";
     cin >> uang_muka;
-        if (uang_muka < 0.25*harga_hp){
+        if (uang_muka >= harga_hp){
+            system("cls");
+            cout << "ERROR: DP tidak boleh melebihi harga HP!" << endl;
+            cout << "Silakan beli secara tunai saja." << endl;
+            cout << "Program dihentikan.";
+            return 0;
+        }
+        else if (uang_muka < 0.25*harga_hp){
             system("cls");
             cout << "Maaf, DP minimal adalah Rp " << (0.25*harga_hp) << "." << endl;
             cout << "Pengajuan kredit ditolak." << endl;
@@ -87,4 +98,14 @@ int main(){
     cout << string(j, '=') << endl;
     cout << "    TERIMA KASIH TELAH BERBELANJA!" << endl;
     cout << string(j, '=') << endl;
+
+    cout << endl;
+    cout << "Ulang Simulasi Kredit? (Y/N): ";
+    cin >> ulang;
+    } while(ulang == 'Y' || ulang == 'y');
+
+    cout << endl;
+    cout << "Sampai Jumpa!" << endl;
+
+    return 0;
 }
